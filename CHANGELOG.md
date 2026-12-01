@@ -3,6 +3,18 @@
 "Sub-Millisecond Cold Starts for Serverless Analytics". Changes to the paper
 and to the code, newest first. Dates are when the change was made.
 
+## 2026-12-01. Artifact v1.1
+
+- `make reproduce` (`tools/verify.py`) checks the raw-data checksums, rebuilds
+  Tables 2 and 3 and the revision numbers, compares them with
+  `verification/paper_numbers.expected.md` and redraws Figures 4 to 9.
+- `make smoke` builds everything, runs the tests and a short benchmark and
+  rebuilds the tables and figures from that run.
+- Added a Dockerfile and `requirements-lock.txt` with the exact package
+  versions.
+- A GitHub Actions workflow runs `make reproduce`, `make smoke` and the Docker
+  image after every push.
+
 ## 2026-11-21. Artifact release
 
 Code and artifact

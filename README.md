@@ -1,5 +1,7 @@
 # serverless-olap-coldstart
 
+[![artifact](https://github.com/AhmedMohamed1392001/serverless-coldstart-advancedDB/actions/workflows/artifact.yml/badge.svg)](https://github.com/AhmedMohamed1392001/serverless-coldstart-advancedDB/actions/workflows/artifact.yml)
+
 This is the code for my database course project, "Towards Sub-Millisecond
 Cold-Start for Serverless Vectorized OLAP". It is the final version for
 milestone 2. The repo has the benchmark code, the one-command runner, the raw
@@ -8,6 +10,33 @@ It is also the artifact for the paper "Sub-Millisecond Cold Starts for
 Serverless Analytics". ARTIFACT.md explains how to check every table and
 figure of the paper against the raw data and how to rerun the experiments,
 and CHANGELOG.md lists what changed between versions.
+
+## Quick check
+
+```
+pip install -r requirements-lock.txt
+make reproduce
+```
+
+This takes about a minute and only needs Python. It checks the raw result
+files against their checksums, rebuilds Table 2, Table 3 and the other numbers
+from the revision, compares them with `verification/paper_numbers.expected.md`
+and redraws Figures 4 to 9 into `reproduced/`. Each step prints PASS or FAIL.
+
+`make smoke` builds the C programs, runs the tests and a short benchmark at
+SF 0.1 and then rebuilds the tables and figures from that run. It takes about
+6 minutes on my laptop.
+
+With Docker nothing has to be installed by hand.
+
+```
+docker build -t coldstart .
+docker run --rm coldstart
+docker run --rm coldstart make smoke
+```
+
+GitHub Actions runs these on a clean machine after every push. The badge at
+the top shows the last result and the logs are on the Actions tab.
 
 ## The idea
 

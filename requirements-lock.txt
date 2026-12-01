@@ -1,0 +1,8 @@
+# exact versions I used for the paper (python 3.13)
+duckdb==1.5.6
+pyarrow==26.0.1
+pandas==3.0.5
+numpy==2.5.3
+matplotlib==3.11.2
+pytest==9.1.1
+tpchgen-cli==4.0.0

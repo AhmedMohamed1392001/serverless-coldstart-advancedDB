@@ -1,0 +1,6 @@
+data/
+reproduced/
+results/smoke/
+native/libduckdb/
+**/__pycache__
+.pytest_cache

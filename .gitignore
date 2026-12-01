@@ -7,3 +7,5 @@ native/forkbench
 native/coldbench
 native/density
 native/pool
+reproduced/
+results/smoke/

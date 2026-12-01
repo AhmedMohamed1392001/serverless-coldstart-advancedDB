@@ -1,0 +1,51 @@
+# runs the artifact checks on a clean github machine after every push
+name: artifact
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    name: reproduce tables and figures
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: install packages
+        run: pip install -r requirements-lock.txt
+      - name: make reproduce
+        run: make reproduce
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reproduced-tables-and-figures
+          path: reproduced/
+
+  smoke:
+    name: build, tests and short benchmark
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: install packages
+        run: pip install -r requirements-lock.txt
+      - name: make smoke
+        run: make smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-run
+          path: results/smoke/
+
+  docker:
+    name: docker image
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t coldstart .
+      - run: docker run --rm coldstart

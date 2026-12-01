@@ -3,10 +3,18 @@ SCALE ?= 1
 RATE ?= 200
 PICK ?= busiest
 
-.PHONY: setup data data-small test bench bench-quick pool-replay pool-replay-azure all clean help
+.PHONY: setup reproduce smoke data data-small test bench bench-quick pool-replay pool-replay-azure all clean help
 
-setup:            ## install pinned dependencies
-	$(PY) -m pip install -r requirements.txt
+setup:            ## install the exact package versions
+	$(PY) -m pip install -r requirements-lock.txt
+
+reproduce:        ## check the raw data, rebuild every table, number and figure and compare with the paper (~1 min)
+	$(PY) tools/verify.py
+
+smoke:            ## build, tests and a short SF0.1 run, then tables and figures from that run (~6 min)
+	bash run_benchmarks.sh --quick --name smoke
+	$(PY) tools/paper_numbers.py results/smoke > results/smoke/paper_numbers.md
+	$(PY) tools/paper_figures.py results/smoke results/smoke/paper_figures
 
 data:             ## generate TPC-H Parquet at SCALE (default 1) into data/
 	$(PY) -m coldstart.gen_data $(SCALE)
@@ -35,6 +43,7 @@ all:              ## everything in one go, see run_benchmarks.sh
 clean:            ## remove caches and built binaries
 	rm -rf .pytest_cache coldstart/__pycache__ tests/__pycache__ native/__pycache__
 	rm -f native/coldbench native/density native/pool
+	rm -rf reproduced
 
 help:
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/'

@@ -21,11 +21,32 @@ experiments themselves and needs a Linux machine with gcc.
 | `tools/sysmon.py` | Samples /proc every 200 ms during a run |
 | `tools/paper_numbers.py` | Recomputes Table 2, Table 3 and the numbers added in the revision |
 | `tools/paper_figures.py` | Redraws Figures 4 to 9 |
+| `tools/verify.py`, `verification/` | Quick check of the paper's numbers (`make reproduce`) |
+| `Dockerfile`, `requirements-lock.txt` | Docker image and the exact package versions |
+| `.github/workflows/artifact.yml` | Runs the checks on GitHub after every push |
 | `run_benchmarks.sh`, `Makefile` | One command for everything, and one target per experiment |
 | `results/milestone2/` | The raw measurements behind the paper (see below) |
 | `LICENSE` | MIT license for the code and the measurements |
 
 Figures 1 to 3 are drawings of the design and contain no measurements.
+
+## Level 0. Quick check (about 1 minute)
+
+```
+pip install -r requirements-lock.txt
+make reproduce
+```
+
+`make reproduce` runs `tools/verify.py`. It checks every raw file against
+`results/milestone2/SHA256SUMS`, rebuilds Tables 2 and 3 and the revision
+numbers, compares them with `verification/paper_numbers.expected.md` and
+redraws Figures 4 to 9 into `reproduced/paper_figures/`. Each step prints PASS
+or FAIL. `make smoke` also builds the C programs, runs the 16 tests and a short
+benchmark and rebuilds the tables and figures from that run. The same commands
+work inside Docker (`docker build -t coldstart .` and then
+`docker run --rm coldstart`). The workflow in `.github/workflows/artifact.yml`
+runs all of this on a clean GitHub machine after every push, and the logs stay
+on the Actions tab.
 
 ## Level 1. Check the paper against the raw data (about 1 minute)
 
